@@ -91,9 +91,9 @@ export default function TabCRMComComissao(props) {
     </div>
     {showFuture&&<div style={{background:T.surface,border:`1px solid ${T.border}`,borderRadius:12,padding:18,display:'grid',gap:12}}>
       <div style={{fontSize:16,fontWeight:800}}>Parcelas futuras — histórico completo</div>
-      <div style={{fontSize:12,color:T.textSec}}>Todas as vendas de evento no boleto ou recorrência, mesmo de meses anteriores. Vencimento previsto seis meses após a venda. Uma parcela vencida só conta como recebida quando for confirmada.</div>
+      <div style={{fontSize:12,color:T.textSec}}>Todas as vendas no boleto e as vendas de evento na recorrência, inclusive de meses anteriores. Metade da comissão fica prevista para seis meses após a venda. Uma parcela vencida só conta como recebida quando for confirmada.</div>
       {futureError&&<div role="alert" style={{color:T.danger}}>{futureError}</div>}
-      {futureSales.length===0 ? <div style={{color:T.textMuted,fontSize:13}}>Ainda não há parcelas futuras cadastradas. Edite a forma de pagamento das vendas antigas para incluí-las.</div>:
+      {futureSales.length===0 ? <div style={{color:T.textMuted,fontSize:13}}>Ainda não há parcelas futuras identificadas. Edite a forma de pagamento das vendas antigas para incluí-las.</div>:
         <div style={{overflowX:'auto'}}>
           <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
             <thead><tr>{['Cliente','Venda','Pagamento','Vencimento','Parcela futura','Situação',...(!readOnly?['Ação']:[])].map(label=><th key={label} style={{textAlign:'left',padding:'9px 10px',borderBottom:`1px solid ${T.border}`,whiteSpace:'nowrap',color:T.textSec}}>{label}</th>)}</tr></thead>
